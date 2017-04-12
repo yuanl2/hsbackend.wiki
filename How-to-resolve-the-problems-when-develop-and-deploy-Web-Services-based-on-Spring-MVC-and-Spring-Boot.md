@@ -155,18 +155,24 @@ resolve方法
 因为使用的dbcp的BasicDataSource没有释放资源，需要自己手动释放
 重新写close方法，覆盖BasicDataSource的close方法，或者实现一个ServletContextListener，监听容器的启动和关闭事件，在contextDestroyed方法中进行处理。
 12-Apr-2017 08:02:38.892 WARNING [localhost-startStop-1] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [hsbackend-server] appears to have started a thread named [Abandoned connection cleanup thread] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+
 解决方法 com.mysql.jdbc.AbandonedConnectionCleanupThread.shutdown()
+
  java.lang.Object.wait(Native Method)
  java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:143)
  com.mysql.jdbc.AbandonedConnectionCleanupThread.run(AbandonedConnectionCleanupThread.java:43)
 12-Apr-2017 08:02:38.917 WARNING [localhost-startStop-1] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [hsbackend-server] appears to have started a thread named [Timer-0] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+
 HeartBeatService加一个方法加 @PreDestroy  注解，做清理工作
+
  java.lang.Object.wait(Native Method)
  java.util.TimerThread.mainLoop(Timer.java:552)
  java.util.TimerThread.run(Timer.java:505)
 12-Apr-2017 08:02:38.921 WARNING [localhost-startStop-1] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [hsbackend-server] appears to have started a thread named [Thread-6] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+
 由于启动的ServerSocket和线程池资源不在Spring容器管理范围内，需要在容器关闭之前释放资源。修改方法，在SocketService中，定义一个方法加 @PreDestroy  注解
 在里面关闭线程资源，和关闭Socket
+
  java.net.DualStackPlainSocketImpl.waitForNewConnection(Native Method)
  java.net.DualStackPlainSocketImpl.socketAccept(DualStackPlainSocketImpl.java:135)
  java.net.AbstractPlainSocketImpl.accept(AbstractPlainSocketImpl.java:409)
@@ -175,6 +181,7 @@ HeartBeatService加一个方法加 @PreDestroy  注解，做清理工作
  java.net.ServerSocket.accept(ServerSocket.java:513)
  com.hansun.server.service.ThreadPoolSocketServer.run(ThreadPoolSocketServer.java:149)
 
+5) ### 由于存在多个Root application Context，启动失败
 12-Apr-2017 11:14:31.273 SEVERE [localhost-startStop-1] org.apache.catalina.core.StandardContext.listenerStart Exception sending context initialized event to listener instance of class org.springframework.web.context.ContextLoaderListener
  java.lang.IllegalStateException: Cannot initialize context because there is already a root application context present - check whether you have multiple ContextLoader* definitions in your web.xml!
         at org.springframework.web.context.ContextLoader.initWebApplicationContext(ContextLoader.java:297)
