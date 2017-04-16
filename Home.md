@@ -14,3 +14,15 @@ and set MAVEN_HOMT and path
 [mysql](https://dev.mysql.com/downloads/mysql/)
 you can choose exe or zip.All is ok. After installation, you need to set path and configure and set user and password.
 
+2. create database hsdata on mysql
+
+
+3. maven build
+
+cmd shell
+`mvn -pl service\server -P remote -am clean package` will build war package
+you can deploy the war package in the tomcat webapps dir
+
+`mvn -pl service\server -P local -am clean package` will build jar package
+you can start spring app by execute `java -jar ***.jar`
+
