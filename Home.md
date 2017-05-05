@@ -27,6 +27,7 @@ you can deploy the war package in the tomcat webapps dir
 you can start spring app by execute `java -jar ***.jar`
 
 4. remote debug
+
 On windows, start tomcat by "catalina jpda start"
 the default parameters for jpda as "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8000"
 you can modify the address value,eg. 18000
