@@ -26,3 +26,11 @@ you can deploy the war package in the tomcat webapps dir
 `mvn -pl service\server -P local -am clean package` will build jar package
 you can start spring app by execute `java -jar ***.jar`
 
+4. remote debug
+On windows, start tomcat by "catalina jpda start"
+the default parameters for jpda as "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8000"
+you can modify the address value,eg. 18000
+In eclipse/intellij, Run --> Edit configurations --> new Remote --> Configuration --> Settings --> modify Host and port
+eg. port = 18000
+
+Now you can debug in the eclipse/intellij.
