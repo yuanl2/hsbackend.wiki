@@ -20,6 +20,7 @@ you can choose exe or zip.All is ok. After installation, you need to set path an
 3. maven build
 
 cmd shell
+
 `mvn -pl service\server -P remote -am clean package` will build war package
 you can deploy the war package in the tomcat webapps dir
 
