@@ -1,5 +1,8 @@
 1. 下载mysql-5.7.17-winx64解压版本：http://dev.mysql.com/downloads/mysql/
 解压到安装目录，如：D:\mysql-5.7.17-winx64
+
+1. https://dev.mysql.com/downloads/workbench/
+
 1. 设置环境变量
 操作如下：
 1）我的电脑->属性->高级系统设置->环境变量
