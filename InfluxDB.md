@@ -23,13 +23,13 @@ User management:
 * READ, WRITE, and ALL privileges are controlled per user per database. A new non-admin user has no access to any database until they are specifically granted privileges to a database by an admin user. Non-admin users can SHOW the databases on which they have READ and/or WRITE permissions
 
 * Admin user management
-1. CREATE USER admin WITH PASSWORD '<password>' WITH ALL PRIVILEGES
+1. CREATE USER admin WITH PASSWORD 'password' WITH ALL PRIVILEGES
 1. SHOW USERS
 1. GRANT ALL PRIVILEGES TO <username>
 1. REVOKE ALL PRIVILEGES FROM <username>
 
 * Non-admin user management
-1. CREATE USER <username> WITH PASSWORD '<password>'
+1. CREATE USER <username> WITH PASSWORD 'password'
 1. GRANT [READ,WRITE,ALL] ON <database_name> TO <username>
 1. REVOKE [READ,WRITE,ALL] ON <database_name> FROM <username>
 
