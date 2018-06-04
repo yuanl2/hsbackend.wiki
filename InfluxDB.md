@@ -32,5 +32,6 @@ User management:
 1. CREATE USER <username> WITH PASSWORD 'password'
 1. GRANT [READ,WRITE,ALL] ON <database_name> TO <username>
 1. REVOKE [READ,WRITE,ALL] ON <database_name> FROM <username>
+1. SHOW GRANTS FOR <user_name>
 
 * SET PASSWORD FOR <username> = 'password'
