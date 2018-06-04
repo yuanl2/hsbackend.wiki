@@ -63,15 +63,15 @@ mysql>quit
 * UPDATE- allow them to update table rows
 * GRANT OPTION- allows them to grant or remove other users' privileges
 
-`mysql> CREATE USER 'custom'@'localhost' IDENTIFIED BY 'password';`
-`mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP`
-    `->     ON bankaccount.*`
-    `->     TO 'custom'@'localhost';`
-`mysql> CREATE USER 'custom'@'host47.example.com' IDENTIFIED BY 'password';`
-`mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP`
-    `->     ON expenses.*`
-    `->     TO 'custom'@'host47.example.com';`
-`mysql> CREATE USER 'custom'@'%.example.com' IDENTIFIED BY 'password';`
-`mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP`
-    `->     ON customer.*`
-    `->     TO 'custom'@'%.example.com';`
+* mysql> CREATE USER 'custom'@'localhost' IDENTIFIED BY 'password';
+* mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP
+*     ->     ON bankaccount.*
+*     ->     TO 'custom'@'localhost';
+* mysql> CREATE USER 'custom'@'host47.example.com' IDENTIFIED BY 'password';
+* mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP
+*     ->     ON expenses.*
+*     ->     TO 'custom'@'host47.example.com';
+* mysql> CREATE USER 'custom'@'%.example.com' IDENTIFIED BY 'password';
+* mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP
+*     ->     ON customer.*
+*     ->     TO 'custom'@'%.example.com';
