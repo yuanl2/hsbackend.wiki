@@ -49,3 +49,29 @@ mysql>quit
 
 1. 编辑my.ini文件删掉skip-grant-tables 这一行，然后重启mysql，否则mysql仍能免密码登录
 
+1. create database and user grant PRIVILEGES 
+* create database hsdata；
+* CREATE USER 'hsbackend'@'localhost' IDENTIFIED BY '*********';
+* GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON hsdata.* TO 'hsbackend'@'localhost';
+
+* ALL PRIVILEGES- as we saw previously, this would allow a MySQL user full access to a designated database (or if no database is selected, global access across the system)
+* CREATE- allows them to create new tables or databases
+* DROP- allows them to them to delete tables or databases
+* DELETE- allows them to delete rows from tables
+* INSERT- allows them to insert rows into tables
+* SELECT- allows them to use the SELECT command to read through databases
+* UPDATE- allow them to update table rows
+* GRANT OPTION- allows them to grant or remove other users' privileges
+
+`mysql> CREATE USER 'custom'@'localhost' IDENTIFIED BY 'password';`
+`mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP`
+    `->     ON bankaccount.*`
+    `->     TO 'custom'@'localhost';`
+`mysql> CREATE USER 'custom'@'host47.example.com' IDENTIFIED BY 'password';`
+`mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP`
+    `->     ON expenses.*`
+    `->     TO 'custom'@'host47.example.com';`
+`mysql> CREATE USER 'custom'@'%.example.com' IDENTIFIED BY 'password';`
+`mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP`
+    `->     ON customer.*`
+    `->     TO 'custom'@'%.example.com';`
