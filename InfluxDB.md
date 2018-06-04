@@ -33,4 +33,4 @@ User management:
 1. GRANT [READ,WRITE,ALL] ON <database_name> TO <username>
 1. REVOKE [READ,WRITE,ALL] ON <database_name> FROM <username>
 
-* SET PASSWORD FOR <username> = '<password>'
+* SET PASSWORD FOR <username> = 'password'
