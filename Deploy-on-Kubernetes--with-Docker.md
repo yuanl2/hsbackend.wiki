@@ -19,4 +19,18 @@ kubectl get pods — namespace=kube-system
 
 kubectl port-forward kubernetes-dashboard-`7798c48646-ctrtl` 8443:8443 — namespace=kube-system
 
+kubectl run hello-nginx --image=nginx --port=80
+
+kubectl get pods
+
+kubectl describe pod hello-nginx-5d47cdc4b7-wxf9b
+
+kubectl get deployments
+
+kubectl describe service hello-nginx
+
+kubectl scale --replicas=3 deployment/hello-nginx
+
+kubectl get deployment
+
 
