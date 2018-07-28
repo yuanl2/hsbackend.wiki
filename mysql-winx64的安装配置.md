@@ -1,3 +1,13 @@
+## 1) mysql install on Mac
+    https://dev.mysql.com/doc/refman/5.7/en/osx-installation.html
+     
+
+    A temporary password is generated for root@localhost: k:ds=ay;76sH If you lose this password, please consult the section How to Reset the Root Password in the MySQL reference manual.
+    安装完成之后，需要重置root的密码
+    alter user 'root'@'localhost' identified by '<password>';
+
+## 2) mysql 5.7.17 winx64的安装配置
+
 1. 下载mysql-5.7.17-winx64解压版本：http://dev.mysql.com/downloads/mysql/
 解压到安装目录，如：D:\mysql-5.7.17-winx64
 
