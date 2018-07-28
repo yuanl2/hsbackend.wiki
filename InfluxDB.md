@@ -1,6 +1,25 @@
-1. influxd -config -influxdb.conf
+## 1) install influxdb on mac
 
-1. authentication_and_authorization
+    brew update
+    brew install influxdb
+    ln -sfv /usr/local/opt/influxdb/*.plist ~/Library/LaunchAgents
+
+    #配置文件在/etc/influxdb/influxdb.conf ，如果没有就将/usr/local/etc/influxdb.conf 拷一个过去
+    配置缓存：cache-max-memory-size
+
+    #启动服务
+    launchctl load ~/Library/LaunchAgents/homebrew.mxcl.influxdb.plist
+
+    #停止服务
+    launchctl unload ~/Library/LaunchAgents/homebrew.mxcl.influxdb.plist
+
+    #前台启动
+    influxd -config /usr/local/etc/influxdb.conf
+
+    查看influxdb运行配置
+    influxd config
+
+## 2) authentication_and_authorization
 
 https://docs.influxdata.com/influxdb/v1.5/query_language/authentication_and_authorization/#set-up-authentication
 
@@ -35,3 +54,9 @@ User management:
 1. SHOW GRANTS FOR <user_name>
 
 * SET PASSWORD FOR <username> = 'password'
+
+## 3) config database and user
+
+    create database metrics
+    
+    
