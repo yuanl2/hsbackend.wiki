@@ -61,4 +61,10 @@ User management:
     
     CREATE USER admin WITH PASSWORD 'GB5vesBts' WITH ALL PRIVILEGES
   
+    influx -precision rfc3339 -username admin -password <password>
+
+    CREATE USER hsuser WITH PASSWORD 'qazwssx123'
+
+    GRANT ALL ON metrics TO hsuser
     
+    SHOW GRANTS FOR hsuser
