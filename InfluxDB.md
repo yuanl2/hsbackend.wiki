@@ -59,4 +59,6 @@ User management:
 
     create database metrics
     
+    CREATE USER admin WITH PASSWORD 'GB5vesBts' WITH ALL PRIVILEGES
+  
     
